@@ -18,7 +18,7 @@
     span{
         margin: 4px;
         padding: 5px;
-        border: 2px solid var(--vt-c-divider-dark-1);
+        border: 2px solid var(--color-border-hover);
         border-radius: 8px;
         width: 100%;
         cursor: pointer;
@@ -27,7 +27,7 @@
         justify-content: space-between;
     }
     span:hover{
-        background-color: var(--vt-c-divider-light-2);
+        background-color: var(--color-background-mute);
     }
     .title{
         white-space: nowrap;
@@ -38,5 +38,6 @@
         width: fit-content;
         padding: 0 2px;
         border-radius: 5px;
+        color: var(--vt-c-black);
     }
 </style>

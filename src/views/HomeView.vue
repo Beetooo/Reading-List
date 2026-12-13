@@ -98,7 +98,7 @@
     padding: 10px;
     border-radius: 10px;
     grid-column: 1 / 4;
-    background-color: var(--vt-c-white-mute);
+    background-color: var(--color-background-soft);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -111,14 +111,14 @@
     margin: 2px 12px;
     width: calc(100% - 24px);
     height: 4px;
-    background-color: black;
+    background-color: var(--color-border);
   }
   #sidebar{
     height: 80vh;
     padding: 10px;
     border-radius: 10px;
     grid-column: 4/6;
-    background-color: var(--vt-c-white-mute);
+    background-color: var(--color-background-soft);
   }
   @media screen and (max-width: 800px) {
     main{

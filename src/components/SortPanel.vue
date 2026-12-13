@@ -47,8 +47,9 @@ const emit=defineEmits(['close'])
     top: 0;
     right: 0;
     z-index: 5;
-    background: white;
-    border: 1px solid #ccc;
+    background: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 0.2rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -79,11 +80,11 @@ span{
     background: none;
     cursor: pointer;
     font-size: 1rem;
-    color: #666;
+    color: var(--color-text);
     padding: 0;
 }
 #close:hover{
     font-size: 0.8rem;
-    color: #525252;
+    color: var(--color-heading);
 }
 </style>

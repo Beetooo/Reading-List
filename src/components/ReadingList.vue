@@ -135,7 +135,7 @@ const onDragEnd = () => {
       box-shadow: 0 4px 8px var(--vt-c-black-mute);
     }
     .current{
-      border-color: blue;
+      border-color: #3498db;
       box-shadow: 0 4px 8px rgb(57, 57, 109);
     }
 </style>

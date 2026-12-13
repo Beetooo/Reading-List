@@ -125,7 +125,7 @@ function addTag(){
     }
     #status{
         width: 100%;
-        border: 2px solid rgb(70, 70, 70);
+        border: 2px solid var(--color-border-hover);
         border-radius: 5px;
     }
     .buttons{
@@ -144,7 +144,7 @@ function addTag(){
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid rgb(70, 70, 70);
+        border: 2px solid var(--color-border-hover);
         border-radius: 5px;
     }
     .editing{
@@ -163,7 +163,7 @@ function addTag(){
         height: 20px;
     }
     .add:hover{
-        background-color: rgba(60, 60, 60, 0.29);
+        background-color: var(--color-background-mute);
     }
     .title {
         max-height: 50px;
@@ -194,7 +194,7 @@ function addTag(){
         text-align: left;
         font-size: 0.8rem;
         margin: 2px 0;
-        color: #444;
+        color: var(--color-text);
     }
 
     .tags {
@@ -205,7 +205,7 @@ function addTag(){
     }
 
     .tag {
-        background: #ddd;
+        background: var(--color-background-mute);
         padding: 4px 8px;
         border-radius: 6px;
         font-size: 0.8rem;
@@ -224,8 +224,9 @@ function addTag(){
         height: 30px;
         resize: none;
         z-index: 10;
-        background-color: white;
-        border: 1px solid #ccc;
+        background-color: var(--color-background);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
         padding: 6px;
         font-size: 0.9rem;
         transition: all 0.3s ease;
@@ -244,6 +245,12 @@ function addTag(){
     .info-icon{
         width: 150px;
         height: 150px;
+    }
+    svg{
+        fill: currentColor;
+    }
+    .info-icon path{
+        stroke: currentColor;
     }
     img{
         float: right;

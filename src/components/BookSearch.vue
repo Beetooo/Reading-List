@@ -81,10 +81,10 @@
             <ul class="modal" ref="modalContent">
                 <template v-for="(book,index) in books">
                     <li v-if="book.volumeInfo.authors">
-                        <p class="book-info">
+                        <div class="book-info">
                             <div class="title">{{ book.volumeInfo.title }}</div>
                             <div class="author">{{ book.volumeInfo.authors.slice(0, 3).join(', ') }}</div>
-                        </p>
+                        </div>
                         <button @click="updateList(book.volumeInfo)">
                             <svg id="plus-add-more-detail" style="enable-background:new 0 0 15 15;" version="1.1" viewBox="0 0 15 15" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M7.5,0C3.364,0,0,3.364,0,7.5S3.364,15,7.5,15S15,11.636,15,7.5S11.636,0,7.5,0z M7.5,14C3.916,14,1,11.084,1,7.5  S3.916,1,7.5,1S14,3.916,14,7.5S11.084,14,7.5,14z"/><polygon points="8,3.5 7,3.5 7,7 3.5,7 3.5,8 7,8 7,11.5 8,11.5 8,8 11.5,8 11.5,7 8,7 "/></svg>
                         </button>
@@ -104,7 +104,7 @@
     width: 60%;
 }
 .modal{
-    border: 2px solid var(--vt-c-black-soft);
+    border: 2px solid var(--color-border);
     border-top: transparent;
     padding: 12px;
     position: absolute;
@@ -114,7 +114,7 @@
     width: 100%;
     height: 50vh;
     overflow-y: scroll;
-    background-color: white;
+    background-color: var(--color-background);
 }
 li{
     width: 100%;
@@ -123,7 +123,7 @@ li{
     align-items: center;
 }
 hr{
-    color: var(--vt-c-black-soft);
+    border-color: var(--color-border);
 }
 input{
     width: 100%;
@@ -139,7 +139,7 @@ input{
     margin-top: -5px;
 }
 button:hover{
-    background-color: rgba(60, 60, 60, 0.29);
+    background-color: var(--color-background-mute);
 }
 svg{
     width: 20px;
@@ -153,5 +153,8 @@ button {
     background: transparent;
     width: 20px;
     height: 20px;
+}
+svg{
+    fill: currentColor;
 }
 </style>
