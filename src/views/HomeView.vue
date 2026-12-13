@@ -45,7 +45,7 @@
   const fiction=['Fiction','Caste','Dystopia','Science Fiction','Fantasy']
   const nonFiction=['Medical','Political Science','Business & Economics', 'Economics','History','Philosophy','Non-Fiction','Social Science','Psychology','Science']
   let filteredbooks=computed(() => {
-    return store.books.filter(book => {
+    return store.sortedBooks.filter(book => {
       //search filtering
       let found=false
       if(book.title.toUpperCase().includes(filterSearch.value))found=true

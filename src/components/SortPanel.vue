@@ -1,16 +1,13 @@
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { useReadingListStore } from '@/stores/readingList'
 const store=useReadingListStore()
 
-let tags=ref(new Set())
-for (const book of store.books) {
-    if(book.categories){
-        for(const tag of book.categories) {
-            tags.value.add(tag); 
-        }
-    }
-}
+const tags = computed(() =>
+    [...new Set(store.books.flatMap((book) => book.categories ?? []))].sort((a, b) =>
+        a.localeCompare(b),
+    ),
+)
 const emit=defineEmits(['close'])
 
 

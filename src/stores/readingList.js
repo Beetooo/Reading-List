@@ -1,11 +1,42 @@
 
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 export const useReadingListStore = defineStore('readingList', () => {
   const books = ref([])
   const sort = ref('status')
   const sortTags = ref([])
+  const sortedBooks = computed(() => {
+    const statusOrder = new Map([
+      ['In Progress', 0],
+      ['Important', 1],
+      ['To Read', 2],
+      ['Done', 3],
+    ])
+    const primarySort = {
+      rating: (a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0),
+      status: (a, b) =>
+        (statusOrder.get(a.status) ?? Number.MAX_SAFE_INTEGER) -
+        (statusOrder.get(b.status) ?? Number.MAX_SAFE_INTEGER),
+      authorAlphabetical: (a, b) =>
+        (a.authors?.[0] ?? '').localeCompare(b.authors?.[0] ?? '', undefined, {
+          sensitivity: 'base',
+        }),
+      titleAlphabetical: (a, b) =>
+        (a.title ?? '').localeCompare(b.title ?? '', undefined, { sensitivity: 'base' }),
+    }[sort.value]
+
+    return [...books.value].sort((a, b) => {
+      const aHasPriorityTag = a.categories?.some((tag) => sortTags.value.includes(tag)) ?? false
+      const bHasPriorityTag = b.categories?.some((tag) => sortTags.value.includes(tag)) ?? false
+
+      if (aHasPriorityTag !== bHasPriorityTag) {
+        return aHasPriorityTag ? -1 : 1
+      }
+
+      return primarySort?.(a, b) ?? 0
+    })
+  })
 
   const stored = localStorage.getItem('readingList')
   if (stored) {
@@ -30,48 +61,11 @@ export const useReadingListStore = defineStore('readingList', () => {
   function removeBook(index) {
     books.value.splice(index,1)
   }
-  watch([sort,sortTags], ([sort,sortTags])=>{
-    if(sort==='rating'){
-      books.value.sort((a, b) => b.rating - a.rating);
-    }
-    else if(sort==='status'){
-      const order=new Map([['In Progress',0],['Important',1],['To Read',2],['Done',3]])
-      books.value.sort((a, b) => {
-        const aOrder = order.get(a.status);
-        const bOrder = order.get(b.status);
-        return aOrder - bOrder;
-      });
-    }
-    else if(sort==='authorAlphabetical'){
-      books.value.sort((a, b) => {
-        const authorA = a.authors && a.authors[0] ? a.authors[0] : '';  
-        const authorB = b.authors && b.authors[0] ? b.authors[0] : '';
-        return authorA.localeCompare(authorB);
-      });
-    }
-    else if(sort==='titleAlphabetical'){
-      books.value.sort((a, b) => a.title.localeCompare(b.title));
-    }
-
-    if(sortTags && sortTags.length > 0) {
-      const matchingBooks = [];
-      const nonMatchingBooks = [];
-      
-      books.value.forEach(book => {
-        if(book.categories && book.categories.some(tag => sortTags.includes(tag))) {
-          matchingBooks.push(book);
-        } else {
-          nonMatchingBooks.push(book);
-        }
-      });
-      books.value = [...matchingBooks, ...nonMatchingBooks];
-    }
-  }, { deep: true })
-
   return {
     sort,
     sortTags,
     books,
+    sortedBooks,
     addBook,
     removeBook,
   }
